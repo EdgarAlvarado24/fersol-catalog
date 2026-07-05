@@ -69,7 +69,7 @@ const products = [
     battery: "48 V",
     phase: "Split Phase",
     image:
-      "https://images.unsplash.com/photo-1528264164195-3b9b7743de0a?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1745321633881-d2d2218911bd?auto=format&fit=crop&w=1200&q=80",
     features: ["Doble MPPT", "Paralelizable", "Carga rápida", "Generador compatible"],
     icon: Store,
     highlight: "Pensado para comercios, oficinas y pequeños negocios.",
@@ -247,11 +247,11 @@ function App() {
             <div className="grid gap-6">
               <Card className="overflow-hidden rounded-[2rem] border-white/10 bg-white/5">
                 <CardContent className="p-0">
-                  <div className="relative h-72">
+                  <div className="relative h-72 overflow-hidden rounded-lg">
                     <img
                       src={selected.image}
                       alt={selected.name}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full rounded-lg border border-white/10 object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/10 to-transparent" />
                     <div className="absolute left-0 right-0 top-0 p-5">
@@ -355,8 +355,8 @@ function App() {
               <div className="space-y-6">
                 <Card className="overflow-hidden rounded-[2rem] border-white/10 bg-white/5">
                   <CardContent className="p-0">
-                    <div className="relative h-[420px]">
-                      <img src={selected.image} alt={selected.name} className="h-full w-full object-cover" />
+                    <div className="relative h-[420px] overflow-hidden rounded-lg">
+                      <img src={selected.image} alt={selected.name} className="h-full w-full rounded-lg border border-white/10 object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-6">
                         <Badge className="rounded-full bg-amber-400 text-slate-950">Ficha destacada</Badge>
