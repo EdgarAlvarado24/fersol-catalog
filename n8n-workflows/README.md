@@ -1,5 +1,22 @@
 # Workflows n8n - Fersol Catalog
 
+## Requisitos
+
+- **Podman** o **Docker** (para el modo contenedor)
+- O **Node.js** (para n8n directo via `npm run n8n`)
+
+## Iniciar n8n
+
+### Con contenedor (recomendado)
+```powershell
+npm run n8n:up
+```
+
+### Sin contenedor
+```powershell
+npm run n8n
+```
+
 ## Importar workflows en n8n
 
 1. Abrir http://localhost:5678

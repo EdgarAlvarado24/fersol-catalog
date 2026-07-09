@@ -9,10 +9,13 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "n8n": "npx n8n start",
-    "n8n:docker": "docker compose up -d",
-    "n8n:stop": "docker compose down",
-    "setup": "npm install && npx n8n start",
-    "setup:docker": "docker compose up -d && npm run dev"
+    "n8n:up": "powershell -File scripts/run-container.ps1 up",
+    "n8n:down": "powershell -File scripts/run-container.ps1 down",
+    "n8n:restart": "powershell -File scripts/run-container.ps1 restart",
+    "n8n:logs": "powershell -File scripts/run-container.ps1 logs",
+    "n8n:status": "powershell -File scripts/run-container.ps1 status",
+    "setup": "npm install && powershell -File scripts/run-container.ps1 up",
+    "setup:containers": "powershell -File scripts/run-container.ps1 up && npm run dev"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",
