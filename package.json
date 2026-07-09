@@ -9,13 +9,13 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "n8n": "npx n8n start",
-    "n8n:up": "powershell -File scripts/run-container.ps1 up",
-    "n8n:down": "powershell -File scripts/run-container.ps1 down",
-    "n8n:restart": "powershell -File scripts/run-container.ps1 restart",
-    "n8n:logs": "powershell -File scripts/run-container.ps1 logs",
-    "n8n:status": "powershell -File scripts/run-container.ps1 status",
-    "setup": "npm install && powershell -File scripts/run-container.ps1 up",
-    "setup:containers": "powershell -File scripts/run-container.ps1 up && npm run dev"
+    "n8n:up": "node -e \"const{execSync}=require('child_process');const cmd=process.platform==='win32'?'powershell -File scripts/run-container.ps1 up':'bash scripts/run-container.sh up';execSync(cmd,{stdio:'inherit'})\"",
+    "n8n:down": "node -e \"const{execSync}=require('child_process');const cmd=process.platform==='win32'?'powershell -File scripts/run-container.ps1 down':'bash scripts/run-container.sh down';execSync(cmd,{stdio:'inherit'})\"",
+    "n8n:restart": "node -e \"const{execSync}=require('child_process');const cmd=process.platform==='win32'?'powershell -File scripts/run-container.ps1 restart':'bash scripts/run-container.sh restart';execSync(cmd,{stdio:'inherit'})\"",
+    "n8n:logs": "node -e \"const{execSync}=require('child_process');const cmd=process.platform==='win32'?'powershell -File scripts/run-container.ps1 logs':'bash scripts/run-container.sh logs';execSync(cmd,{stdio:'inherit'})\"",
+    "n8n:status": "node -e \"const{execSync}=require('child_process');const cmd=process.platform==='win32'?'powershell -File scripts/run-container.ps1 status':'bash scripts/run-container.sh status';execSync(cmd,{stdio:'inherit'})\"",
+    "setup": "npm install && node -e \"const{execSync}=require('child_process');const cmd=process.platform==='win32'?'powershell -File scripts/run-container.ps1 up':'bash scripts/run-container.sh up';execSync(cmd,{stdio:'inherit'})\"",
+    "setup:containers": "node -e \"const{execSync}=require('child_process');const cmd=process.platform==='win32'?'powershell -File scripts/run-container.ps1 up':'bash scripts/run-container.sh up';execSync(cmd,{stdio:'inherit'})\" && npm run dev"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",
