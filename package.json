@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "n8n": "npx n8n start",
+    "n8n:docker": "docker compose up -d",
+    "n8n:stop": "docker compose down",
+    "setup": "npm install && npx n8n start",
+    "setup:docker": "docker compose up -d && npm run dev"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",
