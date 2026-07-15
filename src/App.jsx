@@ -2,6 +2,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { Header } from '@/components/layout/Header'
 import { Hero } from '@/components/sections/Hero'
 import { Services } from '@/components/sections/Services'
+import { QuoteCalculator } from '@/components/sections/QuoteCalculator'
 
 function AppContent() {
   return (
@@ -9,9 +10,9 @@ function AppContent() {
       <Header />
       <Hero />
       <Services />
+      <QuoteCalculator />
       {/*
        * Próximas secciones:
-       * <QuoteCalculator />       → id="cotizador"
        * <SolarFarmSection />      → id="granjas"
        * <HomePanelsSection />     → id="paneles-caseros"
        * <ContactForm />           → id="contacto"
