@@ -2,26 +2,29 @@ import { BrowserRouter } from 'react-router-dom'
 import { Header } from '@/components/layout/Header'
 import { Hero } from '@/components/sections/Hero'
 
-function App() {
+function AppContent() {
   return (
-    <BrowserRouter>
-      <div className="min-h-screen bg-slate-950 text-white">
-        <Header />
-        <main>
-          <Hero />
-          {/* Las siguientes secciones se agregarán aquí:
-           * <ServicesSection />
-           * <QuoteCalculator />
-           * <SolarFarmSection />
-           * <HomePanelsSection />
-           * <ContactForm />
-           * <FAQSection />
-           * <Footer />
-           */}
-        </main>
-      </div>
-    </BrowserRouter>
+    <div className="min-h-screen bg-slate-950 text-white">
+      <Header />
+      <Hero />
+      {/*
+       * Las siguientes secciones se agregarán progresivamente:
+       * <ServicesSection />       → id="servicios"
+       * <QuoteCalculator />       → id="cotizador"
+       * <SolarFarmSection />      → id="granjas"
+       * <HomePanelsSection />     → id="paneles-caseros"
+       * <ContactForm />           → id="contacto"
+       * <FAQSection />
+       * <Footer />
+       */}
+    </div>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  )
+}

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SunSnow, ArrowRight, ChevronDown, ShieldCheck, Users, Calendar } from "lucide-react";
+import { SunSnow, ArrowRight, ChevronDown, ShieldCheck, Calendar } from "lucide-react";
 
 const stats = [
     { icon: SunSnow, value: "150+", label: "Proyectos" },
