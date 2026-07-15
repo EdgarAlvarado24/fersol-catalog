@@ -3,6 +3,8 @@ import { Header } from '@/components/layout/Header'
 import { Hero } from '@/components/sections/Hero'
 import { Services } from '@/components/sections/Services'
 import { QuoteCalculator } from '@/components/sections/QuoteCalculator'
+import { SolarFarm } from '@/components/sections/SolarFarm'
+import { HomePanels } from '@/components/sections/HomePanels'
 
 function AppContent() {
   return (
@@ -11,10 +13,10 @@ function AppContent() {
       <Hero />
       <Services />
       <QuoteCalculator />
+      <SolarFarm />
+      <HomePanels />
       {/*
        * Próximas secciones:
-       * <SolarFarmSection />      → id="granjas"
-       * <HomePanelsSection />     → id="paneles-caseros"
        * <ContactForm />           → id="contacto"
        * <FAQSection />
        * <Footer />
