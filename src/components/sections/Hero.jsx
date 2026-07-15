@@ -1,0 +1,196 @@
+import { motion } from "framer-motion";
+import { SunSnow, ArrowRight, ChevronDown, ShieldCheck, Users, Calendar } from "lucide-react";
+
+const stats = [
+    { icon: SunSnow, value: "150+", label: "Proyectos" },
+    { icon: ShieldCheck, value: "98%", label: "Satisfacción" },
+    { icon: Calendar, value: "12+", label: "Años de experiencia" },
+];
+
+const containerVariants = {
+    hidden: {},
+    visible: {
+        transition: { staggerChildren: 0.12, delayChildren: 0.15 },
+    },
+};
+
+const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.6, ease: "easeOut" },
+    },
+};
+
+const statItemVariants = {
+    hidden: { opacity: 0, y: 20, scale: 0.95 },
+    visible: (i) => ({
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: { delay: 0.5 + i * 0.12, duration: 0.5, ease: "easeOut" },
+    }),
+};
+
+export function Hero() {
+    return (
+        <section
+            id="inicio"
+            className="relative min-h-screen flex items-center overflow-hidden"
+        >
+            {/* Background Layers */}
+            <div className="absolute inset-0 bg-slate-950" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(251,191,36,0.18),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(59,130,246,0.12),transparent_45%)]" />
+
+            {/* Subtle grid pattern */}
+            <div
+                className="absolute inset-0 opacity-[0.03]"
+                style={{
+                    backgroundImage: `
+                        linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
+                    `,
+                    backgroundSize: "60px 60px",
+                }}
+            />
+
+            {/* Decorative solar panel illustration */}
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-3/4 opacity-[0.06] pointer-events-none hidden lg:block">
+                <div className="grid grid-cols-4 gap-3 p-8 h-full">
+                    {Array.from({ length: 20 }).map((_, i) => (
+                        <div
+                            key={i}
+                            className="rounded-lg border border-white/30 bg-white/5"
+                            style={{
+                                boxShadow: "inset 0 0 20px rgba(255,255,255,0.03)",
+                            }}
+                        >
+                            <div className="h-full w-full grid grid-cols-3 grid-rows-3 gap-0.5 p-1">
+                                {Array.from({ length: 9 }).map((_, j) => (
+                                    <div
+                                        key={j}
+                                        className="rounded-sm bg-white/10"
+                                        style={{
+                                            boxShadow: "inset 0 0 4px rgba(251,191,36,0.05)",
+                                        }}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Content */}
+            <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="relative mx-auto max-w-7xl px-4 sm:px-6 w-full pt-28 pb-20 md:pt-36 md:pb-28"
+            >
+                <div className="max-w-3xl">
+                    {/* Badge */}
+                    <motion.div variants={itemVariants} className="mb-6">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-amber-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+                            Líderes en energía solar
+                        </span>
+                    </motion.div>
+
+                    {/* Title */}
+                    <motion.h1
+                        variants={itemVariants}
+                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tight text-white"
+                    >
+                        Energía solar para{" "}
+                        <span className="text-amber-400 relative">
+                            hogares
+                            <span className="absolute -bottom-1 left-0 right-0 h-1 bg-amber-400/30 rounded-full" />
+                        </span>{" "}
+                        y grandes proyectos
+                    </motion.h1>
+
+                    {/* Subtitle */}
+                    <motion.p
+                        variants={itemVariants}
+                        className="mt-6 text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed"
+                    >
+                        Desde un panel hasta una granja solar completa. Cotiza, renta o
+                        instala con Fersol.
+                    </motion.p>
+
+                    {/* CTAs */}
+                    <motion.div
+                        variants={itemVariants}
+                        className="mt-8 flex flex-wrap gap-4"
+                    >
+                        <a
+                            href="#cotizador"
+                            className="inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-7 py-3.5 text-base font-bold text-slate-950 transition-all duration-200 hover:bg-amber-300 hover:shadow-xl hover:shadow-amber-400/25 active:scale-[0.98]"
+                        >
+                            Cotizar ahora
+                            <ArrowRight className="h-5 w-5" />
+                        </a>
+                        <a
+                            href="#servicios"
+                            className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-7 py-3.5 text-base font-semibold text-white transition-all duration-200 hover:bg-white/10 hover:border-white/30 active:scale-[0.98]"
+                        >
+                            Ver servicios
+                        </a>
+                    </motion.div>
+
+                    {/* Stats */}
+                    <motion.div
+                        variants={itemVariants}
+                        className="mt-12 sm:mt-16 flex flex-wrap gap-x-8 gap-y-4"
+                    >
+                        {stats.map((s, i) => {
+                            const Icon = s.icon;
+                            return (
+                                <motion.div
+                                    key={s.label}
+                                    custom={i}
+                                    variants={statItemVariants}
+                                    initial="hidden"
+                                    animate="visible"
+                                    className="flex items-center gap-3"
+                                >
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-300">
+                                        <Icon className="h-5 w-5" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-extrabold text-white">
+                                            {s.value}
+                                        </div>
+                                        <div className="text-xs text-slate-400">
+                                            {s.label}
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
+                    </motion.div>
+                </div>
+            </motion.div>
+
+            {/* Scroll Indicator */}
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.2, duration: 0.6 }}
+                className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+            >
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    Scroll
+                </span>
+                <motion.div
+                    animate={{ y: [0, 6, 0] }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                >
+                    <ChevronDown className="h-4 w-4 text-slate-500" />
+                </motion.div>
+            </motion.div>
+        </section>
+    );
+}
