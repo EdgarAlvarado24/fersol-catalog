@@ -10,7 +10,6 @@ const navLinks = [
     { label: "Cotizador", href: "#cotizador" },
     { label: "Granjas", href: "#granjas" },
     { label: "Paneles Caseros", href: "#paneles-caseros" },
-    { label: "Catálogo", href: "#catalogo" },
     { label: "Contacto", href: "#contacto" },
 ];
 
