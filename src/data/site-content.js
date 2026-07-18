@@ -22,6 +22,13 @@ export const services = [
     desc: 'Cotiza desde un panel para tu hogar hasta una granja solar completa. Presupuesto en minutos.',
     features: ['Precio en tiempo real', 'ROI estimado', 'Compara configuraciones'],
   },
+  {
+    id: 'asesoria',
+    icon: Shield,
+    title: 'Asesoría Energética',
+    desc: 'Diagnóstico personalizado de tu consumo energético. Te guiamos en la mejor solución solar para tu hogar o empresa.',
+    features: ['Auditoría energética', 'Estudio de viabilidad', 'Acompañamiento continuo'],
+  },
 ]
 
 export const stats = [

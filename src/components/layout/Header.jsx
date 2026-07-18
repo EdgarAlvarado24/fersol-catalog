@@ -1,8 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SunSnow, Menu, X, ChevronRight, User, LogOut } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
-import { LoginModal } from "@/components/sections/LoginModal";
+import { SunSnow, Menu, X, ChevronRight } from "lucide-react";
 
 const navLinks = [
     { label: "Inicio", href: "#inicio" },
@@ -47,19 +45,6 @@ export function Header() {
         handleScroll();
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
-
-    const { user, logout } = useAuth()
-    const [modalOpen, setModalOpen] = useState(false)
-    const [userMenuOpen, setUserMenuOpen] = useState(false)
-    const userMenuRef = useRef(null)
-
-    useEffect(() => {
-        const handleClick = (e) => {
-            if (userMenuRef.current && !userMenuRef.current.contains(e.target)) setUserMenuOpen(false)
-        }
-        document.addEventListener("mousedown", handleClick)
-        return () => document.removeEventListener("mousedown", handleClick)
-    }, [])
 
     const handleNavClick = (e, href) => {
         e.preventDefault();
@@ -115,38 +100,8 @@ export function Header() {
                         ))}
                     </nav>
 
-                    {/* Desktop CTA + Auth */}
+                    {/* Desktop CTA */}
                     <div className="hidden md:flex items-center gap-3">
-                        {user ? (
-                            <div className="relative" ref={userMenuRef}>
-                                <button
-                                    onClick={() => setUserMenuOpen(!userMenuOpen)}
-                                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-all hover:bg-white/10 active:scale-[0.98]"
-                                >
-                                    <User className="h-4 w-4" />
-                                    <span className="max-w-[120px] truncate">{user.first_name || user.email}</span>
-                                </button>
-                                {userMenuOpen && (
-                                    <div className="absolute right-0 top-full mt-2 w-48 rounded-xl border border-white/10 bg-slate-900 p-1 shadow-xl">
-                                        <button
-                                            onClick={() => { logout(); setUserMenuOpen(false) }}
-                                            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
-                                        >
-                                            <LogOut className="h-4 w-4" />
-                                            Cerrar Sesión
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-                        ) : (
-                            <button
-                                onClick={() => setModalOpen(true)}
-                                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-medium text-slate-300 transition-all hover:bg-white/5 hover:text-white active:scale-[0.98]"
-                            >
-                                <User className="h-4 w-4" />
-                                Ingresar
-                            </button>
-                        )}
                         <a
                             href="#cotizador"
                             onClick={(e) => handleNavClick(e, "#cotizador")}
@@ -194,35 +149,9 @@ export function Header() {
                                     {link.label}
                                 </motion.a>
                             ))}
-                            {user ? (
-                                <motion.div
-                                    custom={navLinks.length}
-                                    variants={mobileItemVariants}
-                                    initial="closed"
-                                    animate="open"
-                                    exit="closed"
-                                    className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white"
-                                >
-                                    <User className="h-4 w-4" />
-                                    <span className="truncate">{user.first_name || user.email}</span>
-                                </motion.div>
-                            ) : (
-                                <motion.button
-                                    custom={navLinks.length}
-                                    variants={mobileItemVariants}
-                                    initial="closed"
-                                    animate="open"
-                                    exit="closed"
-                                    onClick={() => { setMenuOpen(false); setModalOpen(true) }}
-                                    className="flex w-full items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
-                                >
-                                    <User className="h-4 w-4" />
-                                    Ingresar
-                                </motion.button>
-                            )}
                             <motion.a
                                 href="#cotizador"
-                                custom={navLinks.length + 1}
+                                custom={navLinks.length}
                                 variants={mobileItemVariants}
                                 initial="closed"
                                 animate="open"
@@ -237,8 +166,6 @@ export function Header() {
                     </motion.div>
                 )}
             </AnimatePresence>
-
-            <LoginModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
         </header>
     );
 }
