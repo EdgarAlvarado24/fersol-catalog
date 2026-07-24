@@ -1,5 +1,5 @@
 const Card = ({ className, ...props }) => (
-  <div className={`rounded-xl border bg-card text-card-foreground shadow-sm ${className}`} {...props} />
+  <div className={`rounded-2xl border border-white/10 bg-white/5 text-white shadow-sm ${className}`} {...props} />
 );
 
 const CardHeader = ({ className, ...props }) => (
@@ -7,11 +7,11 @@ const CardHeader = ({ className, ...props }) => (
 );
 
 const CardTitle = ({ className, ...props }) => (
-  <h3 className={`text-2xl font-semibold leading-none tracking-tight ${className}`} {...props} />
+  <h3 className={`text-xl font-bold tracking-tight text-white ${className}`} {...props} />
 );
 
 const CardDescription = ({ className, ...props }) => (
-  <p className={`text-sm text-muted-foreground ${className}`} {...props} />
+  <p className={`text-sm text-slate-400 ${className}`} {...props} />
 );
 
 const CardContent = ({ className, ...props }) => (

@@ -1,18 +1,18 @@
 import { forwardRef } from "react";
 
 const variantStyles = {
-  default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-  destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-  outline: "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-  secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-  ghost: "hover:bg-accent hover:text-accent-foreground",
-  link: "text-primary underline-offset-4 hover:underline",
+  default: "bg-amber-400 text-slate-950 shadow hover:bg-amber-300",
+  destructive: "bg-red-500/90 text-white hover:bg-red-500",
+  outline: "border border-white/10 bg-white/5 text-white hover:bg-white/10",
+  secondary: "bg-white/10 text-white hover:bg-white/15",
+  ghost: "text-slate-300 hover:bg-white/5 hover:text-white",
+  link: "text-amber-400 underline-offset-4 hover:underline",
 };
 
 const sizeStyles = {
   default: "h-9 px-4 py-2",
-  sm: "h-8 rounded-md px-3 text-xs",
-  lg: "h-10 rounded-md px-8",
+  sm: "h-8 rounded-xl px-3 text-xs",
+  lg: "h-10 rounded-xl px-8",
   icon: "h-9 w-9",
 };
 
@@ -20,7 +20,7 @@ const Button = forwardRef(({ className, variant = "default", size = "default", a
   const Comp = asChild ? "span" : "button";
   return (
     <Comp
-      className={`inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+      className={`inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/40 disabled:pointer-events-none disabled:opacity-50 ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
       ref={ref}
       {...props}
     />

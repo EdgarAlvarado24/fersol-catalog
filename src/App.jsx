@@ -1,34 +1,36 @@
-import { BrowserRouter } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
 import { Header } from '@/components/layout/Header'
 import { Hero } from '@/components/sections/Hero'
-import { Services } from '@/components/sections/Services'
-import { QuoteCalculator } from '@/components/sections/QuoteCalculator'
-import { SolarFarm } from '@/components/sections/SolarFarm'
-import { HomePanels } from '@/components/sections/HomePanels'
-import { FAQ } from '@/components/sections/FAQ'
-import { ContactForm } from '@/components/sections/ContactForm'
-import { Footer } from '@/components/sections/Footer'
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
+import { SectionSkeleton } from '@/components/ui/SectionSkeleton'
+import { useSEO } from '@/hooks/useSEO'
 
-function AppContent() {
-  return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <Header />
-      <Hero />
-      <Services />
-      <QuoteCalculator />
-      <SolarFarm />
-      <HomePanels />
-      <FAQ />
-      <ContactForm />
-      <Footer />
-    </div>
-  )
-}
+// Above-the-fold (Header + Hero) stay eager; rest lazy-split.
+const Services = lazy(() => import('@/components/sections/Services').then(m => ({ default: m.Services })))
+const QuoteCalculator = lazy(() => import('@/components/sections/QuoteCalculator').then(m => ({ default: m.QuoteCalculator })))
+const SolarFarm = lazy(() => import('@/components/sections/SolarFarm').then(m => ({ default: m.SolarFarm })))
+const HomePanels = lazy(() => import('@/components/sections/HomePanels').then(m => ({ default: m.HomePanels })))
+const FAQ = lazy(() => import('@/components/sections/FAQ').then(m => ({ default: m.FAQ })))
+const ContactForm = lazy(() => import('@/components/sections/ContactForm').then(m => ({ default: m.ContactForm })))
+const Footer = lazy(() => import('@/components/sections/Footer').then(m => ({ default: m.Footer })))
 
 export default function App() {
+  useSEO()
   return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <div className="min-h-screen bg-slate-950 text-white">
+        <Header />
+        <Hero />
+        <Suspense fallback={<SectionSkeleton />}>
+          <Services />
+          <QuoteCalculator />
+          <SolarFarm />
+          <HomePanels />
+          <FAQ />
+          <ContactForm />
+          <Footer />
+        </Suspense>
+      </div>
+    </ErrorBoundary>
   )
 }
