@@ -23,11 +23,23 @@ export default function App() {
         <Hero />
         <Suspense fallback={<SectionSkeleton />}>
           <Services />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton />}>
           <QuoteCalculator />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton />}>
           <SolarFarm />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton />}>
           <HomePanels />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton />}>
           <FAQ />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton />}>
           <ContactForm />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton />}>
           <Footer />
         </Suspense>
       </div>

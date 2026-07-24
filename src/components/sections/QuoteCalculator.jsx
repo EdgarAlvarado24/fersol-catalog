@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   Home,
   Building2,
@@ -210,12 +210,10 @@ export function QuoteCalculator() {
                     </span>
                   </div>
 
-                  <AnimatePresence mode="wait">
-                    <motion.div
+                  <motion.div
                       key={scale}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 20 }}
                       transition={{ duration: 0.2 }}
                       className="space-y-3"
                     >
@@ -237,7 +235,6 @@ export function QuoteCalculator() {
                         <span>{formatNumber(panelConfig.maxPanels)}</span>
                       </div>
                     </motion.div>
-                  </AnimatePresence>
                 </CardContent>
               </Card>
 
