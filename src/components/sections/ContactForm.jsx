@@ -171,10 +171,13 @@ export function ContactForm() {
                 <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-amber-300">
                   Contacto
                 </span>
-                <h2 className="mt-4 text-3xl font-black tracking-tight text-white md:text-4xl lg:text-5xl">
-                  Hablemos de tu{' '}
-                  <span className="text-amber-400">proyecto solar</span>
-                </h2>
+                <div className="relative">
+                  <div className="absolute -inset-x-4 -inset-y-2 bg-amber-400/5 blur-3xl rounded-full pointer-events-none" />
+                  <h2 className="relative mt-4 text-3xl font-black tracking-tight text-white md:text-4xl lg:text-5xl">
+                    Hablemos de tu{' '}
+                    <span className="text-amber-400">proyecto solar</span>
+                  </h2>
+                </div>
                 <p className="mt-4 max-w-lg text-base text-slate-300 md:text-lg">
                   Estamos listos para ayudarte a dar el paso hacia la energía
                   solar. Contáctanos y te asesoraremos sin compromiso.

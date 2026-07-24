@@ -13,10 +13,13 @@ export function FAQ() {
 
   return (
     <Section id="faq">
-      <SectionHeader
-        badge="FAQ"
-        title="Preguntas frecuentes"
-      />
+      <div className="relative">
+        <div className="absolute -inset-x-8 -inset-y-4 bg-amber-400/5 blur-3xl rounded-full pointer-events-none" />
+        <SectionHeader
+          badge="FAQ"
+          title="Preguntas frecuentes"
+        />
+      </div>
       <FadeIn>
         <div className="mx-auto max-w-3xl space-y-3">
           {faq.map((item, index) => {
@@ -24,7 +27,11 @@ export function FAQ() {
             return (
               <div
                 key={index}
-                className="rounded-2xl border border-white/10 bg-white/5"
+                className={`group rounded-2xl border transition-all duration-300 ${
+                  isOpen
+                    ? 'border-amber-400/20 bg-amber-400/[0.03] shadow-lg shadow-amber-400/5'
+                    : 'border-white/10 bg-white/5 hover:border-amber-400/20 hover:bg-white/[0.07]'
+                }`}
               >
                 <button
                   onClick={() => toggleItem(index)}
@@ -48,7 +55,7 @@ export function FAQ() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
                       className="overflow-hidden"
                     >
                       <div className="px-6 pb-5 pl-16 pr-6 text-base leading-relaxed text-slate-300">

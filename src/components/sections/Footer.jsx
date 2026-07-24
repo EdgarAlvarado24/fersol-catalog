@@ -25,7 +25,7 @@ const socialIcons = [
 
 export function Footer() {
   return (
-    <footer id="footer" className="border-t border-white/10 bg-slate-900/80">
+    <footer id="footer" className="border-t border-white/10 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 md:py-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Columna 1 — Logo + descripción */}
@@ -62,7 +62,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-slate-400 transition-colors duration-200 hover:text-amber-400"
+                    className="text-sm text-slate-400 transition-all duration-300 hover:text-amber-400 hover:drop-shadow-[0_0_6px_rgba(251,191,36,0.35)]"
                   >
                     {link.label}
                   </a>
@@ -82,9 +82,9 @@ export function Footer() {
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="group flex items-start gap-3 text-sm text-slate-400 transition-colors duration-200 hover:text-amber-400"
+                      className="group flex items-start gap-3 text-sm text-slate-400 transition-all duration-300 hover:text-amber-400 hover:drop-shadow-[0_0_6px_rgba(251,191,36,0.35)]"
                     >
-                      <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-amber-400/70 group-hover:text-amber-400" />
+                      <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-amber-400/70 transition-all duration-300 group-hover:text-amber-400 group-hover:drop-shadow-[0_0_6px_rgba(251,191,36,0.35)]" />
                       <span>{item.value}</span>
                     </a>
                   ) : (
@@ -107,7 +107,7 @@ export function Footer() {
               {socialIcons.map((item) => (
                 <span
                   key={item.label}
-                  className="flex h-10 w-10 cursor-default items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition-all duration-200 hover:border-amber-400/30 hover:bg-amber-400/10 hover:text-amber-400"
+                  className="flex h-10 w-10 cursor-default items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition-all duration-300 hover:border-amber-400/30 hover:bg-amber-400/10 hover:text-amber-400 hover:shadow-lg hover:shadow-amber-400/20"
                   title={item.label}
                   aria-label={item.label}
                 >
@@ -120,7 +120,7 @@ export function Footer() {
       </div>
 
       {/* Línea divisoria + Copyright */}
-      <div className="border-t border-white/10">
+      <div className="border-t border-white/5 bg-gradient-to-r from-transparent via-amber-400/10 to-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6">
           <p className="text-center text-xs text-slate-500">
             &copy; 2025 Fersol Solar. Todos los derechos reservados.

@@ -57,11 +57,14 @@ const cardVariants = {
 export function SolarFarm() {
   return (
     <Section id="granjas" dark>
-      <SectionHeader
-        badge="Granjas solares"
-        title="Energía a escala industrial"
-        subtitle="Soluciones integrales para grandes proyectos de generación solar fotovoltaica, desde la concepción hasta la operación."
-      />
+      <div className="relative">
+        <div className="absolute -inset-x-8 -inset-y-4 bg-amber-400/5 blur-3xl rounded-full pointer-events-none" />
+        <SectionHeader
+          badge="Granjas solares"
+          title="Energía a escala industrial"
+          subtitle="Soluciones integrales para grandes proyectos de generación solar fotovoltaica, desde la concepción hasta la operación."
+        />
+      </div>
 
       {/* Hero visual */}
       <FadeIn>
@@ -115,24 +118,24 @@ export function SolarFarm() {
               transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
               className="flex shrink-0 gap-6 md:gap-8"
             >
-              <div className="text-center">
-                <div className="text-2xl font-black text-amber-400 md:text-3xl">
+              <div className="group/card text-center transition-all duration-300 hover:scale-105 cursor-default">
+                <div className="text-2xl font-black text-amber-400 md:text-3xl transition-all duration-300 group-hover/card:drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">
                   1 MW+
                 </div>
                 <div className="mt-1 text-xs text-slate-500">
                   Capacidad instalada
                 </div>
               </div>
-              <div className="text-center">
-                <div className="text-2xl font-black text-amber-400 md:text-3xl">
+              <div className="group/card text-center transition-all duration-300 hover:scale-105 cursor-default">
+                <div className="text-2xl font-black text-amber-400 md:text-3xl transition-all duration-300 group-hover/card:drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">
                   250+
                 </div>
                 <div className="mt-1 text-xs text-slate-500">
                   Proyectos ejecutados
                 </div>
               </div>
-              <div className="text-center">
-                <div className="text-2xl font-black text-amber-400 md:text-3xl">
+              <div className="group/card text-center transition-all duration-300 hover:scale-105 cursor-default">
+                <div className="text-2xl font-black text-amber-400 md:text-3xl transition-all duration-300 group-hover/card:drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">
                   25 años
                 </div>
                 <div className="mt-1 text-xs text-slate-500">
@@ -159,10 +162,12 @@ export function SolarFarm() {
               <motion.div
                 key={service.id}
                 variants={cardVariants}
-                className="group relative rounded-2xl border border-white/10 bg-white/5 p-6 transition-all duration-300 hover:border-amber-400/30 hover:bg-white/10"
+                className="group relative rounded-2xl border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:border-amber-400/30 hover:bg-white/10"
               >
-                {/* Icon */}
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10 text-amber-400">
+                {/* Gradient overlay on hover */}
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-amber-400/0 to-amber-400/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
+                {/* Icon — glow on hover */}
+                <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10 text-amber-400 transition-all duration-500 group-hover:shadow-lg group-hover:shadow-amber-400/20">
                   <Icon className="h-6 w-6" />
                 </div>
 

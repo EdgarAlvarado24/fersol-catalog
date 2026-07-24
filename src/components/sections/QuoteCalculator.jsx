@@ -163,11 +163,14 @@ export function QuoteCalculator() {
 
   return (
     <Section id="cotizador" dark>
-      <SectionHeader
-        badge="Cotizador inteligente"
-        title="Calcula tu proyecto solar en segundos"
-        subtitle="Selecciona la escala de tu proyecto, ajusta la cantidad de paneles y descubre el costo, ahorro y retorno de inversión en tiempo real."
-      />
+      <div className="relative">
+        <div className="absolute -inset-x-8 -inset-y-4 bg-amber-400/5 blur-3xl rounded-full pointer-events-none" />
+        <SectionHeader
+          badge="Cotizador inteligente"
+          title="Calcula tu proyecto solar en segundos"
+          subtitle="Selecciona la escala de tu proyecto, ajusta la cantidad de paneles y descubre el costo, ahorro y retorno de inversión en tiempo real."
+        />
+      </div>
 
       <FadeIn>
         <div className="mx-auto max-w-5xl">
@@ -274,7 +277,7 @@ export function QuoteCalculator() {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="space-y-3"
+                      className="space-y-3 bg-gradient-to-b from-amber-400/[0.02] to-transparent rounded-xl p-4 -mx-1 -my-0.5"
                     >
                       {/* Total cost */}
                       <ResultRow
