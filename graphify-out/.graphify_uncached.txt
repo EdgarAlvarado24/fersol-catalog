@@ -1,5 +1,0 @@
-/home/admin/fersol-catalog/.hermes.md
-/home/admin/fersol-catalog/PR_DESCRIPTION.md
-/home/admin/fersol-catalog/README.md
-/home/admin/fersol-catalog/index.html
-/home/admin/fersol-catalog/public/fersol.svg
