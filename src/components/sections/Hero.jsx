@@ -55,32 +55,18 @@ export function Hero() {
                 }}
             />
 
-            {/* Decorative solar panel illustration */}
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-3/4 opacity-[0.06] pointer-events-none hidden lg:block">
-                <div className="grid grid-cols-4 gap-3 p-8 h-full">
-                    {Array.from({ length: 20 }).map((_, i) => (
-                        <div
-                            key={i}
-                            className="rounded-lg border border-white/30 bg-white/5"
-                            style={{
-                                boxShadow: "inset 0 0 20px rgba(255,255,255,0.03)",
-                            }}
-                        >
-                            <div className="h-full w-full grid grid-cols-3 grid-rows-3 gap-0.5 p-1">
-                                {Array.from({ length: 9 }).map((_, j) => (
-                                    <div
-                                        key={j}
-                                        className="rounded-sm bg-white/10"
-                                        style={{
-                                            boxShadow: "inset 0 0 4px rgba(251,191,36,0.05)",
-                                        }}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
+            {/* Decorative solar panel illustration — ponytail: two-tier repeating-gradient grid replaces 180 DOM nodes; no per-panel gap variance, invisible at 6% opacity */}
+            <div
+                className="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-3/4 opacity-[0.06] pointer-events-none hidden lg:block"
+                style={{
+                    backgroundImage: `
+                        repeating-linear-gradient(0deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 1px, transparent 1px, transparent 28px),
+                        repeating-linear-gradient(90deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 1px, transparent 1px, transparent 28px),
+                        repeating-linear-gradient(0deg, rgba(255,255,255,0.25) 0px, rgba(255,255,255,0.25) 2px, transparent 2px, transparent 90px),
+                        repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0px, rgba(255,255,255,0.25) 2px, transparent 2px, transparent 90px)
+                    `,
+                }}
+            />
 
             {/* Content */}
             <motion.div
@@ -90,26 +76,29 @@ export function Hero() {
                 className="relative mx-auto max-w-7xl px-4 sm:px-6 w-full pt-28 pb-20 md:pt-36 md:pb-28"
             >
                 <div className="max-w-3xl">
-                    {/* Badge */}
+                    {/* Badge — gradient border sutil */}
                     <motion.div variants={itemVariants} className="mb-6">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-amber-300">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-amber-300 bg-gradient-to-r from-amber-400/10 via-amber-400/5 to-amber-400/10">
                             <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
                             Líderes en energía solar
                         </span>
                     </motion.div>
 
-                    {/* Title */}
-                    <motion.h1
-                        variants={itemVariants}
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tight text-white"
-                    >
-                        Energía solar para{" "}
-                        <span className="text-amber-400 relative">
-                            hogares
-                            <span className="absolute -bottom-1 left-0 right-0 h-1 bg-amber-400/30 rounded-full" />
-                        </span>{" "}
-                        y grandes proyectos
-                    </motion.h1>
+                    {/* Title — glow behind */}
+                    <div className="relative">
+                        <div className="absolute -inset-x-8 -inset-y-4 bg-amber-400/5 blur-3xl rounded-full pointer-events-none" />
+                        <motion.h1
+                            variants={itemVariants}
+                            className="relative text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tight text-white"
+                        >
+                            Energía solar para{" "}
+                            <span className="text-amber-400 relative">
+                                hogares
+                                <span className="absolute -bottom-1 left-0 right-0 h-1 bg-amber-400/30 rounded-full" />
+                            </span>{" "}
+                            y grandes proyectos
+                        </motion.h1>
+                    </div>
 
                     {/* Subtitle */}
                     <motion.p
@@ -154,9 +143,9 @@ export function Hero() {
                                     variants={statItemVariants}
                                     initial="hidden"
                                     animate="visible"
-                                    className="flex items-center gap-3"
+                                    className="flex items-center gap-3 transition-all duration-300 hover:scale-105 hover:[&>div:first-child]:shadow-amber-400/30 hover:[&>div:first-child]:shadow-lg cursor-default"
                                 >
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-300">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-300 transition-all duration-300 hover:shadow-lg hover:shadow-amber-400/30">
                                         <Icon className="h-5 w-5" />
                                     </div>
                                     <div>

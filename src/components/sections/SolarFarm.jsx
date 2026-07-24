@@ -69,24 +69,18 @@ export function SolarFarm() {
           {/* Gradient overlays */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(251,191,36,0.15),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(59,130,246,0.08),transparent_45%)]" />
 
-          {/* Decorative solar panel grid */}
-          <div className="absolute inset-0 opacity-[0.04]">
-            <div className="grid h-full w-full grid-cols-6 gap-2 p-4 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12">
-              {Array.from({ length: 48 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="rounded-md border border-white/30 bg-white/5"
-                  style={{ boxShadow: 'inset 0 0 12px rgba(251,191,36,0.04)' }}
-                >
-                  <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-0.5 p-1">
-                    {Array.from({ length: 4 }).map((_, j) => (
-                      <div key={j} className="rounded-sm bg-white/[0.07]" />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Decorative solar panel grid — ponytail: two-tier repeating-gradient grid replaces 192 DOM nodes; no responsive col count, uniform tile at 4% opacity */}
+          <div
+            className="absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage: `
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 24px),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 24px),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 2px, transparent 2px, transparent 72px),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 2px, transparent 2px, transparent 72px)
+              `,
+            }}
+          />
 
           {/* Content overlay */}
           <div className="relative flex flex-col items-center gap-6 px-8 py-16 text-center md:flex-row md:text-left md:py-20 lg:py-24">
