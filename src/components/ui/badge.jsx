@@ -8,7 +8,7 @@ const variantStyles = {
 const Badge = ({ className, variant = "default", ...props }) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-medium ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-medium transition-colors ${variantStyles[variant]} ${className}`}
       {...props}
     />
   );
