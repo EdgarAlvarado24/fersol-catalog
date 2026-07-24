@@ -42,6 +42,7 @@ export function Services() {
                 key={service.id}
                 variants={cardVariants}
                 className="group relative rounded-2xl border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:border-amber-400/30 hover:bg-white/10"
+                aria-label={`Servicio: ${service.title}`}
               >
                 {/* Gradient overlay on hover */}
                 <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-amber-400/0 to-amber-400/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />

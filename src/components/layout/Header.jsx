@@ -36,6 +36,7 @@ const mobileItemVariants = {
 export function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [activeSection, setActiveSection] = useState("inicio");
 
     useEffect(() => {
         const handleScroll = () => {
@@ -44,6 +45,22 @@ export function Header() {
         window.addEventListener("scroll", handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    useEffect(() => {
+        const sections = navLinks
+            .map((l) => document.getElementById(l.href.replace("#", "")))
+            .filter(Boolean);
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActiveSection(entry.target.id);
+                });
+            },
+            { rootMargin: "-40% 0px -55% 0px" }
+        );
+        sections.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
     }, []);
 
     const handleNavClick = (e, href) => {
@@ -87,12 +104,17 @@ export function Header() {
                     </a>
 
                     {/* Desktop Navigation */}
-                    <nav className="hidden md:flex items-center gap-1">
+                    <nav
+                        role="navigation"
+                        aria-label="Navegación principal"
+                        className="hidden md:flex items-center gap-1"
+                    >
                         {navLinks.map((link) => (
                             <a
                                 key={link.href}
                                 href={link.href}
                                 onClick={(e) => handleNavClick(e, link.href)}
+                                aria-current={activeSection === link.href.replace("#", "") ? "page" : undefined}
                                 className="px-3 py-2 text-sm font-medium text-slate-300 rounded-lg transition-all duration-200 hover:text-white hover:bg-white/5"
                             >
                                 {link.label}
@@ -117,6 +139,8 @@ export function Header() {
                         onClick={() => setMenuOpen((prev) => !prev)}
                         className="md:hidden flex items-center justify-center h-10 w-10 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
                         aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+                        aria-expanded={menuOpen}
+                        aria-controls="mobile-menu"
                     >
                         {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                     </button>
@@ -132,8 +156,13 @@ export function Header() {
                         animate="open"
                         exit="closed"
                         className="overflow-hidden md:hidden border-b border-white/10 bg-slate-950/95 backdrop-blur-xl"
+                        id="mobile-menu"
                     >
-                        <nav className="mx-auto max-w-7xl px-4 sm:px-6 py-4 space-y-1">
+                        <nav
+                            role="navigation"
+                            aria-label="Navegación móvil"
+                            className="mx-auto max-w-7xl px-4 sm:px-6 py-4 space-y-1"
+                        >
                             {navLinks.map((link, i) => (
                                 <motion.a
                                     key={link.href}
@@ -144,6 +173,7 @@ export function Header() {
                                     animate="open"
                                     exit="closed"
                                     onClick={(e) => handleNavClick(e, link.href)}
+                                    aria-current={activeSection === link.href.replace("#", "") ? "page" : undefined}
                                     className="block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:text-white hover:bg-white/5"
                                 >
                                     {link.label}

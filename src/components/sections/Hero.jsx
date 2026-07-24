@@ -37,6 +37,8 @@ export function Hero() {
     return (
         <section
             id="inicio"
+            role="banner"
+            aria-label="Sección principal"
             className="relative min-h-screen flex items-center overflow-hidden"
         >
             {/* Background Layers */}

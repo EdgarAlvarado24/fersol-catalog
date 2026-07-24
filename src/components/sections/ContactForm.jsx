@@ -212,19 +212,24 @@ export function ContactForm() {
                   {INPUT_FIELDS.map((field) => {
                     const Icon = field.icon
                     const hasError = !!errors[field.id]
+                    const errorId = `${field.id}-error`
 
                     return (
                       <div key={field.id}>
+                        <label htmlFor={field.id} className="sr-only">{field.label}</label>
                         <div className="relative">
                           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">
                             <Icon className="h-4 w-4" />
                           </span>
                           <input
+                            id={field.id}
                             type={field.type}
                             placeholder={field.placeholder}
                             value={fields[field.id]}
                             onChange={(e) => handleChange(field.id, e.target.value)}
                             disabled={status === 'submitting'}
+                            aria-required="true"
+                            aria-describedby={hasError ? errorId : undefined}
                             className={`w-full rounded-xl border bg-white/5 py-3 pl-11 pr-4 text-sm text-white placeholder:text-slate-500 transition-all duration-200 focus:outline-none focus:ring-1 ${
                               hasError
                                 ? 'border-red-400/50 focus:border-red-400/50 focus:ring-red-400/30'
@@ -233,7 +238,7 @@ export function ContactForm() {
                           />
                         </div>
                         {hasError && (
-                          <p className="mt-1.5 text-xs text-red-400">
+                          <p id={errorId} role="alert" className="mt-1.5 text-xs text-red-400">
                             {errors[field.id]}
                           </p>
                         )}
@@ -243,16 +248,20 @@ export function ContactForm() {
 
                   {/* Message textarea */}
                   <div>
+                    <label htmlFor="message" className="sr-only">Mensaje</label>
                     <div className="relative">
                       <span className="pointer-events-none absolute left-4 top-3.5 text-slate-500">
                         <MessageSquare className="h-4 w-4" />
                       </span>
                       <textarea
+                        id="message"
                         placeholder="Cuéntanos sobre tu proyecto..."
                         value={fields.message}
                         onChange={(e) => handleChange('message', e.target.value)}
                         disabled={status === 'submitting'}
                         rows={4}
+                        aria-required="true"
+                        aria-describedby={errors.message ? 'message-error' : undefined}
                         className={`w-full rounded-xl border bg-white/5 py-3 pl-11 pr-4 text-sm text-white placeholder:text-slate-500 transition-all duration-200 focus:outline-none focus:ring-1 resize-none ${
                           errors.message
                             ? 'border-red-400/50 focus:border-red-400/50 focus:ring-red-400/30'
@@ -261,7 +270,7 @@ export function ContactForm() {
                       />
                     </div>
                     {errors.message && (
-                      <p className="mt-1.5 text-xs text-red-400">
+                      <p id="message-error" role="alert" className="mt-1.5 text-xs text-red-400">
                         {errors.message}
                       </p>
                     )}
@@ -271,6 +280,7 @@ export function ContactForm() {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
+                    aria-label="Enviar formulario de contacto"
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-400/20 transition-all duration-200 hover:bg-amber-300 hover:shadow-xl hover:shadow-amber-400/25 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {status === 'submitting' ? (

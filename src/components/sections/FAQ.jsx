@@ -36,6 +36,8 @@ export function FAQ() {
                 <button
                   onClick={() => toggleItem(index)}
                   className="flex w-full items-center gap-4 px-6 py-5 text-left font-bold text-white transition-colors duration-200 hover:bg-white/5"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${index}`}
                 >
                   <HelpCircle className="h-5 w-5 shrink-0 text-amber-400" />
                   <span className="flex-1 text-base leading-snug">
@@ -57,6 +59,7 @@ export function FAQ() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
                       className="overflow-hidden"
+                      id={`faq-answer-${index}`}
                     >
                       <div className="px-6 pb-5 pl-16 pr-6 text-base leading-relaxed text-slate-300">
                         {item.a}

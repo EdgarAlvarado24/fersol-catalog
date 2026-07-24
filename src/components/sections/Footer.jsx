@@ -57,7 +57,7 @@ export function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-amber-400">
               Enlaces rápidos
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-3" aria-label="Enlaces de navegación">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a
@@ -103,7 +103,7 @@ export function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-amber-400">
               Redes sociales
             </h3>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3" aria-label="Redes sociales">
               {socialIcons.map((item) => (
                 <span
                   key={item.label}
