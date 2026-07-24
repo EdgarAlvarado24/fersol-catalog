@@ -1,11 +1,12 @@
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
+import { LayoutDashboard, Package, UsersIcon } from 'lucide-react'
 import { useAdminAuth } from '@/context/AdminAuthContext'
 import { Button } from '@/components/ui/button'
 
 const links = [
-  { to: '/admin', label: 'Dashboard', end: true },
-  { to: '/admin/products', label: 'Productos' },
-  { to: '/admin/users', label: 'Usuarios' },
+  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/admin/products', label: 'Productos', icon: Package },
+  { to: '/admin/users', label: 'Usuarios', icon: UsersIcon },
 ]
 
 export default function AdminLayout() {
@@ -28,9 +29,10 @@ export default function AdminLayout() {
               to={l.to}
               end={l.end}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-sm transition-colors ${isActive ? 'bg-amber-400/10 text-amber-400' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`
+                `flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${isActive ? 'bg-amber-400/10 text-amber-400' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`
               }
             >
+              <l.icon size={18} />
               {l.label}
             </NavLink>
           ))}
