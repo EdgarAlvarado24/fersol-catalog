@@ -1,0 +1,24 @@
+{
+  "name": "fersol-catalog-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.0.1",
+    "@fastify/jwt": "9.0.3",
+    "@prisma/client": "6.6.0",
+    "bcryptjs": "3.0.2",
+    "fastify": "5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "prisma": "6.6.0",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3"
+  }
+}
